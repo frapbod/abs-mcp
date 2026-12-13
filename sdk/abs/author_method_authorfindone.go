@@ -33,7 +33,7 @@ func (r AuthorFindOneResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r AuthorFindOneResponse) Record() (Author, error) {
 	if r.Answer == nil {
-		return Author{}, errors.New("AuthorFindOne answered no Author")
+		return Author{}, errors.New("no Author answered by AuthorFindOne")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o AuthorFindOneOptions) ToQuery() *client.QueryParams {
 // AuthorFindOne calls GET /api/authors/{id}.
 func (c Client) AuthorFindOne(ctx context.Context, id AuthorID, options ...AuthorFindOneOptions) (result AuthorFindOneResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("AuthorFindOne takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for AuthorFindOne, not %d", len(options))
 	}
 	var option AuthorFindOneOptions
 	if len(options) == 1 {

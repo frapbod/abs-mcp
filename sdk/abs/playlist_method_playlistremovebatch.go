@@ -32,7 +32,7 @@ func (r PlaylistRemoveBatchResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r PlaylistRemoveBatchResponse) Record() (Playlist, error) {
 	if r.Answer == nil {
-		return Playlist{}, errors.New("PlaylistRemoveBatch answered no Playlist")
+		return Playlist{}, errors.New("no Playlist answered by PlaylistRemoveBatch")
 	}
 
 	return *r.Answer, nil

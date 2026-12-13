@@ -32,7 +32,7 @@ func (r BackupDeleteResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r BackupDeleteResponse) Record() (BackupDeleteAnswer, error) {
 	if r.Answer == nil {
-		return BackupDeleteAnswer{}, errors.New("BackupDelete answered no BackupDeleteAnswer")
+		return BackupDeleteAnswer{}, errors.New("no BackupDeleteAnswer answered by BackupDelete")
 	}
 
 	return *r.Answer, nil

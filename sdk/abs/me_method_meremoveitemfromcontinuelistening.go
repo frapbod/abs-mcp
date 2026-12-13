@@ -32,7 +32,7 @@ func (r MeRemoveItemFromContinueListeningResponse) Answered() bool { return r.An
 // error when the server answered none.
 func (r MeRemoveItemFromContinueListeningResponse) Record() (UserForBrowser, error) {
 	if r.Answer == nil {
-		return UserForBrowser{}, errors.New("MeRemoveItemFromContinueListening answered no UserForBrowser")
+		return UserForBrowser{}, errors.New("no UserForBrowser answered by MeRemoveItemFromContinueListening")
 	}
 
 	return *r.Answer, nil

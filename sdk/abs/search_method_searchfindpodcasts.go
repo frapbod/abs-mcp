@@ -46,7 +46,7 @@ func (o SearchFindPodcastsOptions) ToQuery() *client.QueryParams {
 // SearchFindPodcasts calls GET /api/search/podcast.
 func (c Client) SearchFindPodcasts(ctx context.Context, options ...SearchFindPodcastsOptions) (result SearchFindPodcastsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("SearchFindPodcasts takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for SearchFindPodcasts, not %d", len(options))
 	}
 	var option SearchFindPodcastsOptions
 	if len(options) == 1 {

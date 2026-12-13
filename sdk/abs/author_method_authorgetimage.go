@@ -112,7 +112,7 @@ func (o AuthorGetImageOptions) ToQuery() *client.QueryParams {
 // AuthorGetImage calls GET /api/authors/{id}/image.
 func (c Client) AuthorGetImage(ctx context.Context, id AuthorID, options ...AuthorGetImageOptions) (result AuthorGetImageResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("AuthorGetImage takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for AuthorGetImage, not %d", len(options))
 	}
 	var option AuthorGetImageOptions
 	if len(options) == 1 {

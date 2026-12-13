@@ -32,7 +32,7 @@ func (r PodcastGetEpisodeDownloadsResponse) Answered() bool { return r.Answer !=
 // error when the server answered none.
 func (r PodcastGetEpisodeDownloadsResponse) Record() (PodcastGetEpisodeDownloadsAnswer, error) {
 	if r.Answer == nil {
-		return PodcastGetEpisodeDownloadsAnswer{}, errors.New("PodcastGetEpisodeDownloads answered no PodcastGetEpisodeDownloadsAnswer")
+		return PodcastGetEpisodeDownloadsAnswer{}, errors.New("no PodcastGetEpisodeDownloadsAnswer answered by PodcastGetEpisodeDownloads")
 	}
 
 	return *r.Answer, nil

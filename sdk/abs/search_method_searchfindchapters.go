@@ -32,7 +32,7 @@ func (r SearchFindChaptersResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r SearchFindChaptersResponse) Record() (SearchFindChaptersAnswer, error) {
 	if r.Answer == nil {
-		return SearchFindChaptersAnswer{}, errors.New("SearchFindChapters answered no SearchFindChaptersAnswer")
+		return SearchFindChaptersAnswer{}, errors.New("no SearchFindChaptersAnswer answered by SearchFindChapters")
 	}
 
 	return *r.Answer, nil
@@ -64,7 +64,7 @@ func (o SearchFindChaptersOptions) ToQuery() *client.QueryParams {
 // SearchFindChapters calls GET /api/search/chapters.
 func (c Client) SearchFindChapters(ctx context.Context, options ...SearchFindChaptersOptions) (result SearchFindChaptersResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("SearchFindChapters takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for SearchFindChapters, not %d", len(options))
 	}
 	var option SearchFindChaptersOptions
 	if len(options) == 1 {

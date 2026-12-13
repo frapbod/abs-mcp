@@ -33,7 +33,7 @@ func (r MeGetAllLibraryItemsInProgressResponse) Answered() bool { return r.Answe
 // error when the server answered none.
 func (r MeGetAllLibraryItemsInProgressResponse) Record() (MeGetAllLibraryItemsInProgressAnswer, error) {
 	if r.Answer == nil {
-		return MeGetAllLibraryItemsInProgressAnswer{}, errors.New("MeGetAllLibraryItemsInProgress answered no MeGetAllLibraryItemsInProgressAnswer")
+		return MeGetAllLibraryItemsInProgressAnswer{}, errors.New("no MeGetAllLibraryItemsInProgressAnswer answered by MeGetAllLibraryItemsInProgress")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o MeGetAllLibraryItemsInProgressOptions) ToQuery() *client.QueryParams {
 // MeGetAllLibraryItemsInProgress calls GET /api/me/items-in-progress.
 func (c Client) MeGetAllLibraryItemsInProgress(ctx context.Context, options ...MeGetAllLibraryItemsInProgressOptions) (result MeGetAllLibraryItemsInProgressResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MeGetAllLibraryItemsInProgress takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MeGetAllLibraryItemsInProgress, not %d", len(options))
 	}
 	var option MeGetAllLibraryItemsInProgressOptions
 	if len(options) == 1 {

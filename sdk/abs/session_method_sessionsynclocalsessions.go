@@ -31,7 +31,7 @@ func (r SessionSyncLocalSessionsResponse) Answered() bool { return r.Answer != n
 // error when the server answered none.
 func (r SessionSyncLocalSessionsResponse) Record() (SessionSyncLocalSessionsAnswer, error) {
 	if r.Answer == nil {
-		return SessionSyncLocalSessionsAnswer{}, errors.New("SessionSyncLocalSessions answered no SessionSyncLocalSessionsAnswer")
+		return SessionSyncLocalSessionsAnswer{}, errors.New("no SessionSyncLocalSessionsAnswer answered by SessionSyncLocalSessions")
 	}
 
 	return *r.Answer, nil

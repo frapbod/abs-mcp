@@ -31,7 +31,7 @@ func (r MeUpdateUserEReaderDevicesResponse) Answered() bool { return r.Answer !=
 // error when the server answered none.
 func (r MeUpdateUserEReaderDevicesResponse) Record() (MeUpdateUserEReaderDevicesAnswer, error) {
 	if r.Answer == nil {
-		return MeUpdateUserEReaderDevicesAnswer{}, errors.New("MeUpdateUserEReaderDevices answered no MeUpdateUserEReaderDevicesAnswer")
+		return MeUpdateUserEReaderDevicesAnswer{}, errors.New("no MeUpdateUserEReaderDevicesAnswer answered by MeUpdateUserEReaderDevices")
 	}
 
 	return *r.Answer, nil

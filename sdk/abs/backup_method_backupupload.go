@@ -32,7 +32,7 @@ func (r BackupUploadResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r BackupUploadResponse) Record() (BackupUploadAnswer, error) {
 	if r.Answer == nil {
-		return BackupUploadAnswer{}, errors.New("BackupUpload answered no BackupUploadAnswer")
+		return BackupUploadAnswer{}, errors.New("no BackupUploadAnswer answered by BackupUpload")
 	}
 
 	return *r.Answer, nil

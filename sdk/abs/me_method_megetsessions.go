@@ -34,7 +34,7 @@ func (r MeGetSessionsResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MeGetSessionsResponse) Record() (MeGetSessionsAnswer, error) {
 	if r.Answer == nil {
-		return MeGetSessionsAnswer{}, errors.New("MeGetSessions answered no MeGetSessionsAnswer")
+		return MeGetSessionsAnswer{}, errors.New("no MeGetSessionsAnswer answered by MeGetSessions")
 	}
 
 	return *r.Answer, nil
@@ -66,7 +66,7 @@ func (o MeGetSessionsOptions) ToQuery() *client.QueryParams {
 // MeGetSessions calls GET /api/me/sessions.
 func (c Client) MeGetSessions(ctx context.Context, options ...MeGetSessionsOptions) (result MeGetSessionsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MeGetSessions takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MeGetSessions, not %d", len(options))
 	}
 	var option MeGetSessionsOptions
 	if len(options) == 1 {
@@ -119,7 +119,7 @@ type MeGetSessionsCompleteResult struct {
 // options.ItemsPerPage is the page size, client.DefaultPageSize when unset.
 func (c Client) MeGetSessionsComplete(ctx context.Context, options ...MeGetSessionsOptions) (result MeGetSessionsCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MeGetSessionsComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MeGetSessionsComplete, not %d", len(options))
 	}
 	var option MeGetSessionsOptions
 	if len(options) == 1 {
@@ -173,7 +173,7 @@ func (c Client) MeGetSessionsEach(ctx context.Context, options ...MeGetSessionsO
 	return func(yield func(MeGetSessionsAnswerSessions, error) bool) {
 		var zero MeGetSessionsAnswerSessions
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("MeGetSessionsEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for MeGetSessionsEach, not %d", len(options)))
 			return
 		}
 		var option MeGetSessionsOptions

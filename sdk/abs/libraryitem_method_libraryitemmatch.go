@@ -32,7 +32,7 @@ func (r LibraryItemMatchResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryItemMatchResponse) Record() (LibraryItemMatchAnswer, error) {
 	if r.Answer == nil {
-		return LibraryItemMatchAnswer{}, errors.New("LibraryItemMatch answered no LibraryItemMatchAnswer")
+		return LibraryItemMatchAnswer{}, errors.New("no LibraryItemMatchAnswer answered by LibraryItemMatch")
 	}
 
 	return *r.Answer, nil

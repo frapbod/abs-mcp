@@ -34,7 +34,7 @@ func (r ShareGetMediaItemShareBySlugResponse) Answered() bool { return r.Answer 
 // error when the server answered none.
 func (r ShareGetMediaItemShareBySlugResponse) Record() (MediaItemShareForClient, error) {
 	if r.Answer == nil {
-		return MediaItemShareForClient{}, errors.New("ShareGetMediaItemShareBySlug answered no MediaItemShareForClient")
+		return MediaItemShareForClient{}, errors.New("no MediaItemShareForClient answered by ShareGetMediaItemShareBySlug")
 	}
 
 	return *r.Answer, nil
@@ -62,7 +62,7 @@ func (o ShareGetMediaItemShareBySlugOptions) ToQuery() *client.QueryParams {
 // ShareGetMediaItemShareBySlug calls GET /public/share/{slug}.
 func (c Client) ShareGetMediaItemShareBySlug(ctx context.Context, slug string, options ...ShareGetMediaItemShareBySlugOptions) (result ShareGetMediaItemShareBySlugResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("ShareGetMediaItemShareBySlug takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for ShareGetMediaItemShareBySlug, not %d", len(options))
 	}
 	var option ShareGetMediaItemShareBySlugOptions
 	if len(options) == 1 {

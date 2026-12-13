@@ -32,7 +32,7 @@ func (r StatsGetAdminStatsForYearResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r StatsGetAdminStatsForYearResponse) Record() (StatsGetAdminStatsForYearAnswer, error) {
 	if r.Answer == nil {
-		return StatsGetAdminStatsForYearAnswer{}, errors.New("StatsGetAdminStatsForYear answered no StatsGetAdminStatsForYearAnswer")
+		return StatsGetAdminStatsForYearAnswer{}, errors.New("no StatsGetAdminStatsForYearAnswer answered by StatsGetAdminStatsForYear")
 	}
 
 	return *r.Answer, nil

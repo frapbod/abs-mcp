@@ -33,7 +33,7 @@ func (r LibraryGetLibraryFilterDataResponse) Answered() bool { return r.Answer !
 // error when the server answered none.
 func (r LibraryGetLibraryFilterDataResponse) Record() (LibraryFilterData, error) {
 	if r.Answer == nil {
-		return LibraryFilterData{}, errors.New("LibraryGetLibraryFilterData answered no LibraryFilterData")
+		return LibraryFilterData{}, errors.New("no LibraryFilterData answered by LibraryGetLibraryFilterData")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o LibraryGetLibraryFilterDataOptions) ToQuery() *client.QueryParams {
 // LibraryGetLibraryFilterData calls GET /api/libraries/{id}/filterdata.
 func (c Client) LibraryGetLibraryFilterData(ctx context.Context, id LibraryID, options ...LibraryGetLibraryFilterDataOptions) (result LibraryGetLibraryFilterDataResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetLibraryFilterData takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetLibraryFilterData, not %d", len(options))
 	}
 	var option LibraryGetLibraryFilterDataOptions
 	if len(options) == 1 {

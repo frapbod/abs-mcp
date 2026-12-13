@@ -35,7 +35,7 @@ func (r LibraryGetAuthorsResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryGetAuthorsResponse) Record() (LibraryGetAuthorsAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetAuthorsAnswer{}, errors.New("LibraryGetAuthors answered no LibraryGetAuthorsAnswer")
+		return LibraryGetAuthorsAnswer{}, errors.New("no LibraryGetAuthorsAnswer answered by LibraryGetAuthors")
 	}
 
 	return *r.Answer, nil
@@ -87,7 +87,7 @@ func (o LibraryGetAuthorsOptions) ToQuery() *client.QueryParams {
 // LibraryGetAuthors calls GET /api/libraries/{id}/authors.
 func (c Client) LibraryGetAuthors(ctx context.Context, id LibraryID, options ...LibraryGetAuthorsOptions) (result LibraryGetAuthorsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetAuthors takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetAuthors, not %d", len(options))
 	}
 	var option LibraryGetAuthorsOptions
 	if len(options) == 1 {
@@ -140,7 +140,7 @@ type LibraryGetAuthorsCompleteResult struct {
 // options.Limit is the page size, client.DefaultPageSize when unset.
 func (c Client) LibraryGetAuthorsComplete(ctx context.Context, id LibraryID, options ...LibraryGetAuthorsOptions) (result LibraryGetAuthorsCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetAuthorsComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetAuthorsComplete, not %d", len(options))
 	}
 	var option LibraryGetAuthorsOptions
 	if len(options) == 1 {
@@ -194,7 +194,7 @@ func (c Client) LibraryGetAuthorsEach(ctx context.Context, id LibraryID, options
 	return func(yield func(Author, error) bool) {
 		var zero Author
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("LibraryGetAuthorsEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for LibraryGetAuthorsEach, not %d", len(options)))
 			return
 		}
 		var option LibraryGetAuthorsOptions

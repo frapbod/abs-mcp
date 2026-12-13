@@ -31,7 +31,7 @@ func (r MiscRenameTagResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MiscRenameTagResponse) Record() (MiscRenameTagAnswer, error) {
 	if r.Answer == nil {
-		return MiscRenameTagAnswer{}, errors.New("MiscRenameTag answered no MiscRenameTagAnswer")
+		return MiscRenameTagAnswer{}, errors.New("no MiscRenameTagAnswer answered by MiscRenameTag")
 	}
 
 	return *r.Answer, nil

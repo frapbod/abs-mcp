@@ -32,7 +32,7 @@ func (r SessionGetOpenSessionResponse) Answered() bool { return r.Answer != nil 
 // error when the server answered none.
 func (r SessionGetOpenSessionResponse) Record() (PlaybackSessionForClient, error) {
 	if r.Answer == nil {
-		return PlaybackSessionForClient{}, errors.New("SessionGetOpenSession answered no PlaybackSessionForClient")
+		return PlaybackSessionForClient{}, errors.New("no PlaybackSessionForClient answered by SessionGetOpenSession")
 	}
 
 	return *r.Answer, nil

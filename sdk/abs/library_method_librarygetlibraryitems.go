@@ -35,7 +35,7 @@ func (r LibraryGetLibraryItemsResponse) Answered() bool { return r.Answer != nil
 // error when the server answered none.
 func (r LibraryGetLibraryItemsResponse) Record() (LibraryGetLibraryItemsAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetLibraryItemsAnswer{}, errors.New("LibraryGetLibraryItems answered no LibraryGetLibraryItemsAnswer")
+		return LibraryGetLibraryItemsAnswer{}, errors.New("no LibraryGetLibraryItemsAnswer answered by LibraryGetLibraryItems")
 	}
 
 	return *r.Answer, nil
@@ -91,7 +91,7 @@ func (o LibraryGetLibraryItemsOptions) ToQuery() *client.QueryParams {
 // LibraryGetLibraryItems calls GET /api/libraries/{id}/items.
 func (c Client) LibraryGetLibraryItems(ctx context.Context, id LibraryID, options ...LibraryGetLibraryItemsOptions) (result LibraryGetLibraryItemsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetLibraryItems takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetLibraryItems, not %d", len(options))
 	}
 	var option LibraryGetLibraryItemsOptions
 	if len(options) == 1 {
@@ -144,7 +144,7 @@ type LibraryGetLibraryItemsCompleteResult struct {
 // options.Limit is the page size, client.DefaultPageSize when unset.
 func (c Client) LibraryGetLibraryItemsComplete(ctx context.Context, id LibraryID, options ...LibraryGetLibraryItemsOptions) (result LibraryGetLibraryItemsCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetLibraryItemsComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetLibraryItemsComplete, not %d", len(options))
 	}
 	var option LibraryGetLibraryItemsOptions
 	if len(options) == 1 {
@@ -198,7 +198,7 @@ func (c Client) LibraryGetLibraryItemsEach(ctx context.Context, id LibraryID, op
 	return func(yield func(LibraryItemMinified, error) bool) {
 		var zero LibraryItemMinified
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("LibraryGetLibraryItemsEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for LibraryGetLibraryItemsEach, not %d", len(options)))
 			return
 		}
 		var option LibraryGetLibraryItemsOptions

@@ -32,7 +32,7 @@ func (r PlaylistRemoveItem2Response) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r PlaylistRemoveItem2Response) Record() (Playlist, error) {
 	if r.Answer == nil {
-		return Playlist{}, errors.New("PlaylistRemoveItem2 answered no Playlist")
+		return Playlist{}, errors.New("no Playlist answered by PlaylistRemoveItem2")
 	}
 
 	return *r.Answer, nil

@@ -48,7 +48,7 @@ func (o ToolsBatchEmbedMetadataOptions) ToQuery() *client.QueryParams {
 // ToolsBatchEmbedMetadata calls POST /api/tools/batch/embed-metadata.
 func (c Client) ToolsBatchEmbedMetadata(ctx context.Context, input ToolsBatchEmbedMetadataRequest, options ...ToolsBatchEmbedMetadataOptions) (result ToolsBatchEmbedMetadataResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("ToolsBatchEmbedMetadata takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for ToolsBatchEmbedMetadata, not %d", len(options))
 	}
 	var option ToolsBatchEmbedMetadataOptions
 	if len(options) == 1 {

@@ -33,7 +33,7 @@ func (r FileSystemGetPathsResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r FileSystemGetPathsResponse) Record() (FileSystemGetPathsAnswer, error) {
 	if r.Answer == nil {
-		return FileSystemGetPathsAnswer{}, errors.New("FileSystemGetPaths answered no FileSystemGetPathsAnswer")
+		return FileSystemGetPathsAnswer{}, errors.New("no FileSystemGetPathsAnswer answered by FileSystemGetPaths")
 	}
 
 	return *r.Answer, nil
@@ -65,7 +65,7 @@ func (o FileSystemGetPathsOptions) ToQuery() *client.QueryParams {
 // FileSystemGetPaths calls GET /api/filesystem.
 func (c Client) FileSystemGetPaths(ctx context.Context, options ...FileSystemGetPathsOptions) (result FileSystemGetPathsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("FileSystemGetPaths takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for FileSystemGetPaths, not %d", len(options))
 	}
 	var option FileSystemGetPathsOptions
 	if len(options) == 1 {

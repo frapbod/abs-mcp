@@ -32,7 +32,7 @@ func (r MiscGetTasksResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MiscGetTasksResponse) Record() (MiscGetTasksAnswer, error) {
 	if r.Answer == nil {
-		return MiscGetTasksAnswer{}, errors.New("MiscGetTasks answered no MiscGetTasksAnswer")
+		return MiscGetTasksAnswer{}, errors.New("no MiscGetTasksAnswer answered by MiscGetTasks")
 	}
 
 	return *r.Answer, nil
@@ -60,7 +60,7 @@ func (o MiscGetTasksOptions) ToQuery() *client.QueryParams {
 // MiscGetTasks calls GET /api/tasks.
 func (c Client) MiscGetTasks(ctx context.Context, options ...MiscGetTasksOptions) (result MiscGetTasksResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MiscGetTasks takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MiscGetTasks, not %d", len(options))
 	}
 	var option MiscGetTasksOptions
 	if len(options) == 1 {

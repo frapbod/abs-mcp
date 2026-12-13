@@ -32,7 +32,7 @@ func (r LibraryDeleteResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryDeleteResponse) Record() (Library, error) {
 	if r.Answer == nil {
-		return Library{}, errors.New("LibraryDelete answered no Library")
+		return Library{}, errors.New("no Library answered by LibraryDelete")
 	}
 
 	return *r.Answer, nil

@@ -32,7 +32,7 @@ func (r UserFindAllResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r UserFindAllResponse) Record() (UserFindAllAnswer, error) {
 	if r.Answer == nil {
-		return UserFindAllAnswer{}, errors.New("UserFindAll answered no UserFindAllAnswer")
+		return UserFindAllAnswer{}, errors.New("no UserFindAllAnswer answered by UserFindAll")
 	}
 
 	return *r.Answer, nil
@@ -60,7 +60,7 @@ func (o UserFindAllOptions) ToQuery() *client.QueryParams {
 // UserFindAll calls GET /api/users.
 func (c Client) UserFindAll(ctx context.Context, options ...UserFindAllOptions) (result UserFindAllResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("UserFindAll takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for UserFindAll, not %d", len(options))
 	}
 	var option UserFindAllOptions
 	if len(options) == 1 {

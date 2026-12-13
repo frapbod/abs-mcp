@@ -32,7 +32,7 @@ func (r UserFindOneResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r UserFindOneResponse) Record() (UserForBrowser, error) {
 	if r.Answer == nil {
-		return UserForBrowser{}, errors.New("UserFindOne answered no UserForBrowser")
+		return UserForBrowser{}, errors.New("no UserForBrowser answered by UserFindOne")
 	}
 
 	return *r.Answer, nil

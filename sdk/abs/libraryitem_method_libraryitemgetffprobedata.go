@@ -32,7 +32,7 @@ func (r LibraryItemGetFFprobeDataResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r LibraryItemGetFFprobeDataResponse) Record() (LibraryItemGetFFprobeDataAnswer, error) {
 	if r.Answer == nil {
-		return LibraryItemGetFFprobeDataAnswer{}, errors.New("LibraryItemGetFFprobeData answered no LibraryItemGetFFprobeDataAnswer")
+		return LibraryItemGetFFprobeDataAnswer{}, errors.New("no LibraryItemGetFFprobeDataAnswer answered by LibraryItemGetFFprobeData")
 	}
 
 	return *r.Answer, nil

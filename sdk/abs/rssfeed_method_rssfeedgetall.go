@@ -31,7 +31,7 @@ func (r RSSFeedGetAllResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r RSSFeedGetAllResponse) Record() (RSSFeedGetAllAnswer, error) {
 	if r.Answer == nil {
-		return RSSFeedGetAllAnswer{}, errors.New("RSSFeedGetAll answered no RSSFeedGetAllAnswer")
+		return RSSFeedGetAllAnswer{}, errors.New("no RSSFeedGetAllAnswer answered by RSSFeedGetAll")
 	}
 
 	return *r.Answer, nil

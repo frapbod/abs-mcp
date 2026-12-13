@@ -49,7 +49,7 @@ func (o ToolsEmbedAudioFileMetadataOptions) ToQuery() *client.QueryParams {
 // ToolsEmbedAudioFileMetadata calls POST /api/tools/item/{id}/embed-metadata.
 func (c Client) ToolsEmbedAudioFileMetadata(ctx context.Context, id LibraryItemID, options ...ToolsEmbedAudioFileMetadataOptions) (result ToolsEmbedAudioFileMetadataResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("ToolsEmbedAudioFileMetadata takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for ToolsEmbedAudioFileMetadata, not %d", len(options))
 	}
 	var option ToolsEmbedAudioFileMetadataOptions
 	if len(options) == 1 {

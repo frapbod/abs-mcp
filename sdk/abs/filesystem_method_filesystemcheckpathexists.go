@@ -31,7 +31,7 @@ func (r FileSystemCheckPathExistsResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r FileSystemCheckPathExistsResponse) Record() (FileSystemCheckPathExistsAnswer, error) {
 	if r.Answer == nil {
-		return FileSystemCheckPathExistsAnswer{}, errors.New("FileSystemCheckPathExists answered no FileSystemCheckPathExistsAnswer")
+		return FileSystemCheckPathExistsAnswer{}, errors.New("no FileSystemCheckPathExistsAnswer answered by FileSystemCheckPathExists")
 	}
 
 	return *r.Answer, nil

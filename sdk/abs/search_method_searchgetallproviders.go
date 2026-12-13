@@ -31,7 +31,7 @@ func (r SearchGetAllProvidersResponse) Answered() bool { return r.Answer != nil 
 // error when the server answered none.
 func (r SearchGetAllProvidersResponse) Record() (SearchGetAllProvidersAnswer, error) {
 	if r.Answer == nil {
-		return SearchGetAllProvidersAnswer{}, errors.New("SearchGetAllProviders answered no SearchGetAllProvidersAnswer")
+		return SearchGetAllProvidersAnswer{}, errors.New("no SearchGetAllProvidersAnswer answered by SearchGetAllProviders")
 	}
 
 	return *r.Answer, nil

@@ -31,7 +31,7 @@ func (r MeGetAllBookmarksResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MeGetAllBookmarksResponse) Record() (MeGetAllBookmarksAnswer, error) {
 	if r.Answer == nil {
-		return MeGetAllBookmarksAnswer{}, errors.New("MeGetAllBookmarks answered no MeGetAllBookmarksAnswer")
+		return MeGetAllBookmarksAnswer{}, errors.New("no MeGetAllBookmarksAnswer answered by MeGetAllBookmarks")
 	}
 
 	return *r.Answer, nil

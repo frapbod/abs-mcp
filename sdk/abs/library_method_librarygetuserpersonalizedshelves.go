@@ -52,7 +52,7 @@ func (o LibraryGetUserPersonalizedShelvesOptions) ToQuery() *client.QueryParams 
 // LibraryGetUserPersonalizedShelves calls GET /api/libraries/{id}/personalized.
 func (c Client) LibraryGetUserPersonalizedShelves(ctx context.Context, id LibraryID, options ...LibraryGetUserPersonalizedShelvesOptions) (result LibraryGetUserPersonalizedShelvesResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetUserPersonalizedShelves takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetUserPersonalizedShelves, not %d", len(options))
 	}
 	var option LibraryGetUserPersonalizedShelvesOptions
 	if len(options) == 1 {

@@ -35,7 +35,7 @@ func (r LibraryGetCollectionsForLibraryResponse) Answered() bool { return r.Answ
 // error when the server answered none.
 func (r LibraryGetCollectionsForLibraryResponse) Record() (LibraryGetCollectionsForLibraryAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetCollectionsForLibraryAnswer{}, errors.New("LibraryGetCollectionsForLibrary answered no LibraryGetCollectionsForLibraryAnswer")
+		return LibraryGetCollectionsForLibraryAnswer{}, errors.New("no LibraryGetCollectionsForLibraryAnswer answered by LibraryGetCollectionsForLibrary")
 	}
 
 	return *r.Answer, nil
@@ -87,7 +87,7 @@ func (o LibraryGetCollectionsForLibraryOptions) ToQuery() *client.QueryParams {
 // LibraryGetCollectionsForLibrary calls GET /api/libraries/{id}/collections.
 func (c Client) LibraryGetCollectionsForLibrary(ctx context.Context, id LibraryID, options ...LibraryGetCollectionsForLibraryOptions) (result LibraryGetCollectionsForLibraryResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetCollectionsForLibrary takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetCollectionsForLibrary, not %d", len(options))
 	}
 	var option LibraryGetCollectionsForLibraryOptions
 	if len(options) == 1 {
@@ -140,7 +140,7 @@ type LibraryGetCollectionsForLibraryCompleteResult struct {
 // options.Limit is the page size, client.DefaultPageSize when unset.
 func (c Client) LibraryGetCollectionsForLibraryComplete(ctx context.Context, id LibraryID, options ...LibraryGetCollectionsForLibraryOptions) (result LibraryGetCollectionsForLibraryCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetCollectionsForLibraryComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetCollectionsForLibraryComplete, not %d", len(options))
 	}
 	var option LibraryGetCollectionsForLibraryOptions
 	if len(options) == 1 {
@@ -194,7 +194,7 @@ func (c Client) LibraryGetCollectionsForLibraryEach(ctx context.Context, id Libr
 	return func(yield func(Collection, error) bool) {
 		var zero Collection
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("LibraryGetCollectionsForLibraryEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for LibraryGetCollectionsForLibraryEach, not %d", len(options)))
 			return
 		}
 		var option LibraryGetCollectionsForLibraryOptions

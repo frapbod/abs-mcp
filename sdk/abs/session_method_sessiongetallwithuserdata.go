@@ -34,7 +34,7 @@ func (r SessionGetAllWithUserDataResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r SessionGetAllWithUserDataResponse) Record() (SessionGetAllWithUserDataAnswer, error) {
 	if r.Answer == nil {
-		return SessionGetAllWithUserDataAnswer{}, errors.New("SessionGetAllWithUserData answered no SessionGetAllWithUserDataAnswer")
+		return SessionGetAllWithUserDataAnswer{}, errors.New("no SessionGetAllWithUserDataAnswer answered by SessionGetAllWithUserData")
 	}
 
 	return *r.Answer, nil
@@ -78,7 +78,7 @@ func (o SessionGetAllWithUserDataOptions) ToQuery() *client.QueryParams {
 // SessionGetAllWithUserData calls GET /api/sessions.
 func (c Client) SessionGetAllWithUserData(ctx context.Context, options ...SessionGetAllWithUserDataOptions) (result SessionGetAllWithUserDataResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("SessionGetAllWithUserData takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for SessionGetAllWithUserData, not %d", len(options))
 	}
 	var option SessionGetAllWithUserDataOptions
 	if len(options) == 1 {
@@ -131,7 +131,7 @@ type SessionGetAllWithUserDataCompleteResult struct {
 // options.ItemsPerPage is the page size, client.DefaultPageSize when unset.
 func (c Client) SessionGetAllWithUserDataComplete(ctx context.Context, options ...SessionGetAllWithUserDataOptions) (result SessionGetAllWithUserDataCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("SessionGetAllWithUserDataComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for SessionGetAllWithUserDataComplete, not %d", len(options))
 	}
 	var option SessionGetAllWithUserDataOptions
 	if len(options) == 1 {
@@ -185,7 +185,7 @@ func (c Client) SessionGetAllWithUserDataEach(ctx context.Context, options ...Se
 	return func(yield func(PlaybackSessionForClient, error) bool) {
 		var zero PlaybackSessionForClient
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("SessionGetAllWithUserDataEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for SessionGetAllWithUserDataEach, not %d", len(options)))
 			return
 		}
 		var option SessionGetAllWithUserDataOptions

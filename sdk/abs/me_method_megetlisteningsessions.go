@@ -34,7 +34,7 @@ func (r MeGetListeningSessionsResponse) Answered() bool { return r.Answer != nil
 // error when the server answered none.
 func (r MeGetListeningSessionsResponse) Record() (MeGetListeningSessionsAnswer, error) {
 	if r.Answer == nil {
-		return MeGetListeningSessionsAnswer{}, errors.New("MeGetListeningSessions answered no MeGetListeningSessionsAnswer")
+		return MeGetListeningSessionsAnswer{}, errors.New("no MeGetListeningSessionsAnswer answered by MeGetListeningSessions")
 	}
 
 	return *r.Answer, nil
@@ -66,7 +66,7 @@ func (o MeGetListeningSessionsOptions) ToQuery() *client.QueryParams {
 // MeGetListeningSessions calls GET /api/me/listening-sessions.
 func (c Client) MeGetListeningSessions(ctx context.Context, options ...MeGetListeningSessionsOptions) (result MeGetListeningSessionsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MeGetListeningSessions takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MeGetListeningSessions, not %d", len(options))
 	}
 	var option MeGetListeningSessionsOptions
 	if len(options) == 1 {
@@ -119,7 +119,7 @@ type MeGetListeningSessionsCompleteResult struct {
 // options.ItemsPerPage is the page size, client.DefaultPageSize when unset.
 func (c Client) MeGetListeningSessionsComplete(ctx context.Context, options ...MeGetListeningSessionsOptions) (result MeGetListeningSessionsCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MeGetListeningSessionsComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MeGetListeningSessionsComplete, not %d", len(options))
 	}
 	var option MeGetListeningSessionsOptions
 	if len(options) == 1 {
@@ -173,7 +173,7 @@ func (c Client) MeGetListeningSessionsEach(ctx context.Context, options ...MeGet
 	return func(yield func(PlaybackSession, error) bool) {
 		var zero PlaybackSession
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("MeGetListeningSessionsEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for MeGetListeningSessionsEach, not %d", len(options)))
 			return
 		}
 		var option MeGetListeningSessionsOptions

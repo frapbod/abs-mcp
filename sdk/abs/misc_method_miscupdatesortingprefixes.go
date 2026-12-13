@@ -31,7 +31,7 @@ func (r MiscUpdateSortingPrefixesResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r MiscUpdateSortingPrefixesResponse) Record() (MiscUpdateSortingPrefixesAnswer, error) {
 	if r.Answer == nil {
-		return MiscUpdateSortingPrefixesAnswer{}, errors.New("MiscUpdateSortingPrefixes answered no MiscUpdateSortingPrefixesAnswer")
+		return MiscUpdateSortingPrefixesAnswer{}, errors.New("no MiscUpdateSortingPrefixesAnswer answered by MiscUpdateSortingPrefixes")
 	}
 
 	return *r.Answer, nil

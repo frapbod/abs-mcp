@@ -33,7 +33,7 @@ func (r PodcastQuickMatchEpisodesResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r PodcastQuickMatchEpisodesResponse) Record() (PodcastQuickMatchEpisodesAnswer, error) {
 	if r.Answer == nil {
-		return PodcastQuickMatchEpisodesAnswer{}, errors.New("PodcastQuickMatchEpisodes answered no PodcastQuickMatchEpisodesAnswer")
+		return PodcastQuickMatchEpisodesAnswer{}, errors.New("no PodcastQuickMatchEpisodesAnswer answered by PodcastQuickMatchEpisodes")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o PodcastQuickMatchEpisodesOptions) ToQuery() *client.QueryParams {
 // PodcastQuickMatchEpisodes calls POST /api/podcasts/{id}/match-episodes.
 func (c Client) PodcastQuickMatchEpisodes(ctx context.Context, id LibraryItemID, options ...PodcastQuickMatchEpisodesOptions) (result PodcastQuickMatchEpisodesResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("PodcastQuickMatchEpisodes takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for PodcastQuickMatchEpisodes, not %d", len(options))
 	}
 	var option PodcastQuickMatchEpisodesOptions
 	if len(options) == 1 {

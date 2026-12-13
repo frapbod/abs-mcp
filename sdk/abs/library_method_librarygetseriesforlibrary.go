@@ -33,7 +33,7 @@ func (r LibraryGetSeriesForLibraryResponse) Answered() bool { return r.Answer !=
 // error when the server answered none.
 func (r LibraryGetSeriesForLibraryResponse) Record() (Series, error) {
 	if r.Answer == nil {
-		return Series{}, errors.New("LibraryGetSeriesForLibrary answered no Series")
+		return Series{}, errors.New("no Series answered by LibraryGetSeriesForLibrary")
 	}
 
 	return *r.Answer, nil
@@ -65,7 +65,7 @@ func (o LibraryGetSeriesForLibraryOptions) ToQuery() *client.QueryParams {
 // LibraryGetSeriesForLibrary calls GET /api/libraries/{id}/series/{seriesId}.
 func (c Client) LibraryGetSeriesForLibrary(ctx context.Context, id LibraryID, seriesId SeriesID, options ...LibraryGetSeriesForLibraryOptions) (result LibraryGetSeriesForLibraryResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetSeriesForLibrary takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetSeriesForLibrary, not %d", len(options))
 	}
 	var option LibraryGetSeriesForLibraryOptions
 	if len(options) == 1 {

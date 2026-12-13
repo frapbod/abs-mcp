@@ -31,7 +31,7 @@ func (r MiscGetAllGenresResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MiscGetAllGenresResponse) Record() (MiscGetAllGenresAnswer, error) {
 	if r.Answer == nil {
-		return MiscGetAllGenresAnswer{}, errors.New("MiscGetAllGenres answered no MiscGetAllGenresAnswer")
+		return MiscGetAllGenresAnswer{}, errors.New("no MiscGetAllGenresAnswer answered by MiscGetAllGenres")
 	}
 
 	return *r.Answer, nil

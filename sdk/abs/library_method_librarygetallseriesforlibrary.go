@@ -35,7 +35,7 @@ func (r LibraryGetAllSeriesForLibraryResponse) Answered() bool { return r.Answer
 // error when the server answered none.
 func (r LibraryGetAllSeriesForLibraryResponse) Record() (LibraryGetAllSeriesForLibraryAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetAllSeriesForLibraryAnswer{}, errors.New("LibraryGetAllSeriesForLibrary answered no LibraryGetAllSeriesForLibraryAnswer")
+		return LibraryGetAllSeriesForLibraryAnswer{}, errors.New("no LibraryGetAllSeriesForLibraryAnswer answered by LibraryGetAllSeriesForLibrary")
 	}
 
 	return *r.Answer, nil
@@ -87,7 +87,7 @@ func (o LibraryGetAllSeriesForLibraryOptions) ToQuery() *client.QueryParams {
 // LibraryGetAllSeriesForLibrary calls GET /api/libraries/{id}/series.
 func (c Client) LibraryGetAllSeriesForLibrary(ctx context.Context, id LibraryID, options ...LibraryGetAllSeriesForLibraryOptions) (result LibraryGetAllSeriesForLibraryResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetAllSeriesForLibrary takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetAllSeriesForLibrary, not %d", len(options))
 	}
 	var option LibraryGetAllSeriesForLibraryOptions
 	if len(options) == 1 {
@@ -140,7 +140,7 @@ type LibraryGetAllSeriesForLibraryCompleteResult struct {
 // options.Limit is the page size, client.DefaultPageSize when unset.
 func (c Client) LibraryGetAllSeriesForLibraryComplete(ctx context.Context, id LibraryID, options ...LibraryGetAllSeriesForLibraryOptions) (result LibraryGetAllSeriesForLibraryCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetAllSeriesForLibraryComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetAllSeriesForLibraryComplete, not %d", len(options))
 	}
 	var option LibraryGetAllSeriesForLibraryOptions
 	if len(options) == 1 {
@@ -194,7 +194,7 @@ func (c Client) LibraryGetAllSeriesForLibraryEach(ctx context.Context, id Librar
 	return func(yield func(Series, error) bool) {
 		var zero Series
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("LibraryGetAllSeriesForLibraryEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for LibraryGetAllSeriesForLibraryEach, not %d", len(options)))
 			return
 		}
 		var option LibraryGetAllSeriesForLibraryOptions

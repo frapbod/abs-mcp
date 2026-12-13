@@ -31,7 +31,7 @@ func (r EmailUpdateEReaderDevicesResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r EmailUpdateEReaderDevicesResponse) Record() (EmailUpdateEReaderDevicesAnswer, error) {
 	if r.Answer == nil {
-		return EmailUpdateEReaderDevicesAnswer{}, errors.New("EmailUpdateEReaderDevices answered no EmailUpdateEReaderDevicesAnswer")
+		return EmailUpdateEReaderDevicesAnswer{}, errors.New("no EmailUpdateEReaderDevicesAnswer answered by EmailUpdateEReaderDevices")
 	}
 
 	return *r.Answer, nil

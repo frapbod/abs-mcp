@@ -388,7 +388,7 @@ func (f fetcher) describe(ctx context.Context, rec recording) (entry, error) {
 	item := strings.TrimRight(book.Archive, "/")
 	item = item[strings.LastIndex(item, "/")+1:]
 
-	addr, err := url.JoinPath(f.metadata, item)
+	addr, err := url.JoinPath(f.metadata, url.PathEscape(item))
 	if err != nil {
 		return entry{}, err
 	}
@@ -499,7 +499,7 @@ func (f fetcher) fetchFile(ctx context.Context, root *os.Root, item, name, dest 
 		return false, nil
 	}
 
-	addr, err := url.JoinPath(f.download, item, name)
+	addr, err := url.JoinPath(f.download, url.PathEscape(item), url.PathEscape(name))
 	if err != nil {
 		return false, err
 	}

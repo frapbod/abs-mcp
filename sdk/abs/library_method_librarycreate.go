@@ -31,7 +31,7 @@ func (r LibraryCreateResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryCreateResponse) Record() (Library, error) {
 	if r.Answer == nil {
-		return Library{}, errors.New("LibraryCreate answered no Library")
+		return Library{}, errors.New("no Library answered by LibraryCreate")
 	}
 
 	return *r.Answer, nil

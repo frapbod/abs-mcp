@@ -33,7 +33,7 @@ func (r LibraryStatsResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryStatsResponse) Record() (LibraryStatsAnswer, error) {
 	if r.Answer == nil {
-		return LibraryStatsAnswer{}, errors.New("LibraryStats answered no LibraryStatsAnswer")
+		return LibraryStatsAnswer{}, errors.New("no LibraryStatsAnswer answered by LibraryStats")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o LibraryStatsOptions) ToQuery() *client.QueryParams {
 // LibraryStats calls GET /api/libraries/{id}/stats.
 func (c Client) LibraryStats(ctx context.Context, id LibraryID, options ...LibraryStatsOptions) (result LibraryStatsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryStats takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryStats, not %d", len(options))
 	}
 	var option LibraryStatsOptions
 	if len(options) == 1 {

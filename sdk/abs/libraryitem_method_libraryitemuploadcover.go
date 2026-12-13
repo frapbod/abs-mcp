@@ -33,7 +33,7 @@ func (r LibraryItemUploadCoverResponse) Answered() bool { return r.Answer != nil
 // error when the server answered none.
 func (r LibraryItemUploadCoverResponse) Record() (LibraryItemUploadCoverAnswer, error) {
 	if r.Answer == nil {
-		return LibraryItemUploadCoverAnswer{}, errors.New("LibraryItemUploadCover answered no LibraryItemUploadCoverAnswer")
+		return LibraryItemUploadCoverAnswer{}, errors.New("no LibraryItemUploadCoverAnswer answered by LibraryItemUploadCover")
 	}
 
 	return *r.Answer, nil

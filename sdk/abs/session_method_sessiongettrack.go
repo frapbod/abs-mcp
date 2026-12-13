@@ -78,7 +78,7 @@ func (r SessionGetTrackResponse) Bytes(limit int64) ([]byte, error) {
 }
 
 // SessionGetTrack calls GET /public/session/{id}/track/{index}.
-func (c Client) SessionGetTrack(ctx context.Context, id string, index string) (result SessionGetTrackResponse, err error) {
+func (c Client) SessionGetTrack(ctx context.Context, id, index string) (result SessionGetTrackResponse, err error) {
 	opts := client.RequestOptions{
 		Accept: "application/octet-stream",
 		ExpectedStatusCodes: []int{

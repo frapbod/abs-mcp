@@ -53,7 +53,7 @@ func (o ToolsEncodeM4bOptions) ToQuery() *client.QueryParams {
 // ToolsEncodeM4b calls POST /api/tools/item/{id}/encode-m4b.
 func (c Client) ToolsEncodeM4b(ctx context.Context, id LibraryItemID, options ...ToolsEncodeM4bOptions) (result ToolsEncodeM4bResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("ToolsEncodeM4b takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for ToolsEncodeM4b, not %d", len(options))
 	}
 	var option ToolsEncodeM4bOptions
 	if len(options) == 1 {

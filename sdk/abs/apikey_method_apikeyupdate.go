@@ -32,7 +32,7 @@ func (r ApiKeyUpdateResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r ApiKeyUpdateResponse) Record() (ApiKeyUpdateAnswer, error) {
 	if r.Answer == nil {
-		return ApiKeyUpdateAnswer{}, errors.New("ApiKeyUpdate answered no ApiKeyUpdateAnswer")
+		return ApiKeyUpdateAnswer{}, errors.New("no ApiKeyUpdateAnswer answered by ApiKeyUpdate")
 	}
 
 	return *r.Answer, nil

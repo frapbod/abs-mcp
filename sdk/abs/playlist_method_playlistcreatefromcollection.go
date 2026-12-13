@@ -32,7 +32,7 @@ func (r PlaylistCreateFromCollectionResponse) Answered() bool { return r.Answer 
 // error when the server answered none.
 func (r PlaylistCreateFromCollectionResponse) Record() (Playlist, error) {
 	if r.Answer == nil {
-		return Playlist{}, errors.New("PlaylistCreateFromCollection answered no Playlist")
+		return Playlist{}, errors.New("no Playlist answered by PlaylistCreateFromCollection")
 	}
 
 	return *r.Answer, nil

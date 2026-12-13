@@ -33,7 +33,7 @@ func (r LibraryRemoveAllMetadataFilesResponse) Answered() bool { return r.Answer
 // error when the server answered none.
 func (r LibraryRemoveAllMetadataFilesResponse) Record() (LibraryRemoveAllMetadataFilesAnswer, error) {
 	if r.Answer == nil {
-		return LibraryRemoveAllMetadataFilesAnswer{}, errors.New("LibraryRemoveAllMetadataFiles answered no LibraryRemoveAllMetadataFilesAnswer")
+		return LibraryRemoveAllMetadataFilesAnswer{}, errors.New("no LibraryRemoveAllMetadataFilesAnswer answered by LibraryRemoveAllMetadataFiles")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o LibraryRemoveAllMetadataFilesOptions) ToQuery() *client.QueryParams {
 // LibraryRemoveAllMetadataFiles calls POST /api/libraries/{id}/remove-metadata.
 func (c Client) LibraryRemoveAllMetadataFiles(ctx context.Context, id LibraryID, options ...LibraryRemoveAllMetadataFilesOptions) (result LibraryRemoveAllMetadataFilesResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryRemoveAllMetadataFiles takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryRemoveAllMetadataFiles, not %d", len(options))
 	}
 	var option LibraryRemoveAllMetadataFilesOptions
 	if len(options) == 1 {

@@ -32,7 +32,7 @@ func (r LibraryItemUpdateTracksResponse) Answered() bool { return r.Answer != ni
 // error when the server answered none.
 func (r LibraryItemUpdateTracksResponse) Record() (LibraryItem, error) {
 	if r.Answer == nil {
-		return LibraryItem{}, errors.New("LibraryItemUpdateTracks answered no LibraryItem")
+		return LibraryItem{}, errors.New("no LibraryItem answered by LibraryItemUpdateTracks")
 	}
 
 	return *r.Answer, nil

@@ -31,7 +31,7 @@ func (r MiscGetLoggerDataResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MiscGetLoggerDataResponse) Record() (MiscGetLoggerDataAnswer, error) {
 	if r.Answer == nil {
-		return MiscGetLoggerDataAnswer{}, errors.New("MiscGetLoggerData answered no MiscGetLoggerDataAnswer")
+		return MiscGetLoggerDataAnswer{}, errors.New("no MiscGetLoggerDataAnswer answered by MiscGetLoggerData")
 	}
 
 	return *r.Answer, nil

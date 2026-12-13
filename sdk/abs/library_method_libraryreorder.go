@@ -31,7 +31,7 @@ func (r LibraryReorderResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryReorderResponse) Record() (LibraryReorderAnswer, error) {
 	if r.Answer == nil {
-		return LibraryReorderAnswer{}, errors.New("LibraryReorder answered no LibraryReorderAnswer")
+		return LibraryReorderAnswer{}, errors.New("no LibraryReorderAnswer answered by LibraryReorder")
 	}
 
 	return *r.Answer, nil

@@ -31,7 +31,7 @@ func (r CustomMetadataProviderCreateResponse) Answered() bool { return r.Answer 
 // error when the server answered none.
 func (r CustomMetadataProviderCreateResponse) Record() (CustomMetadataProviderCreateAnswer, error) {
 	if r.Answer == nil {
-		return CustomMetadataProviderCreateAnswer{}, errors.New("CustomMetadataProviderCreate answered no CustomMetadataProviderCreateAnswer")
+		return CustomMetadataProviderCreateAnswer{}, errors.New("no CustomMetadataProviderCreateAnswer answered by CustomMetadataProviderCreate")
 	}
 
 	return *r.Answer, nil

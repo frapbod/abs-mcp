@@ -33,7 +33,7 @@ func (r PodcastRemoveEpisodeResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r PodcastRemoveEpisodeResponse) Record() (LibraryItem, error) {
 	if r.Answer == nil {
-		return LibraryItem{}, errors.New("PodcastRemoveEpisode answered no LibraryItem")
+		return LibraryItem{}, errors.New("no LibraryItem answered by PodcastRemoveEpisode")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o PodcastRemoveEpisodeOptions) ToQuery() *client.QueryParams {
 // PodcastRemoveEpisode calls DELETE /api/podcasts/{id}/episode/{episodeId}.
 func (c Client) PodcastRemoveEpisode(ctx context.Context, id LibraryItemID, episodeId EpisodeID, options ...PodcastRemoveEpisodeOptions) (result PodcastRemoveEpisodeResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("PodcastRemoveEpisode takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for PodcastRemoveEpisode, not %d", len(options))
 	}
 	var option PodcastRemoveEpisodeOptions
 	if len(options) == 1 {

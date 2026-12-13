@@ -116,7 +116,7 @@ func (o LibraryItemGetCoverOptions) ToQuery() *client.QueryParams {
 // LibraryItemGetCover calls GET /api/items/{id}/cover.
 func (c Client) LibraryItemGetCover(ctx context.Context, id LibraryItemID, options ...LibraryItemGetCoverOptions) (result LibraryItemGetCoverResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryItemGetCover takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryItemGetCover, not %d", len(options))
 	}
 	var option LibraryItemGetCoverOptions
 	if len(options) == 1 {

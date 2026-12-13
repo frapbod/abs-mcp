@@ -45,7 +45,7 @@ func (o LibraryMatchAllOptions) ToQuery() *client.QueryParams {
 // LibraryMatchAll calls GET /api/libraries/{id}/matchall.
 func (c Client) LibraryMatchAll(ctx context.Context, id LibraryID, options ...LibraryMatchAllOptions) (result LibraryMatchAllResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryMatchAll takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryMatchAll, not %d", len(options))
 	}
 	var option LibraryMatchAllOptions
 	if len(options) == 1 {

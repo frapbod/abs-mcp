@@ -44,7 +44,7 @@ func (o LibraryItemBatchDeleteOptions) ToQuery() *client.QueryParams {
 // LibraryItemBatchDelete calls POST /api/items/batch/delete.
 func (c Client) LibraryItemBatchDelete(ctx context.Context, input LibraryItemBatchDeleteRequest, options ...LibraryItemBatchDeleteOptions) (result LibraryItemBatchDeleteResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryItemBatchDelete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryItemBatchDelete, not %d", len(options))
 	}
 	var option LibraryItemBatchDeleteOptions
 	if len(options) == 1 {

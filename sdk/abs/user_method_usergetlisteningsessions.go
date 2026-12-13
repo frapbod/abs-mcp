@@ -35,7 +35,7 @@ func (r UserGetListeningSessionsResponse) Answered() bool { return r.Answer != n
 // error when the server answered none.
 func (r UserGetListeningSessionsResponse) Record() (UserGetListeningSessionsAnswer, error) {
 	if r.Answer == nil {
-		return UserGetListeningSessionsAnswer{}, errors.New("UserGetListeningSessions answered no UserGetListeningSessionsAnswer")
+		return UserGetListeningSessionsAnswer{}, errors.New("no UserGetListeningSessionsAnswer answered by UserGetListeningSessions")
 	}
 
 	return *r.Answer, nil
@@ -67,7 +67,7 @@ func (o UserGetListeningSessionsOptions) ToQuery() *client.QueryParams {
 // UserGetListeningSessions calls GET /api/users/{id}/listening-sessions.
 func (c Client) UserGetListeningSessions(ctx context.Context, id UserID, options ...UserGetListeningSessionsOptions) (result UserGetListeningSessionsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("UserGetListeningSessions takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for UserGetListeningSessions, not %d", len(options))
 	}
 	var option UserGetListeningSessionsOptions
 	if len(options) == 1 {
@@ -120,7 +120,7 @@ type UserGetListeningSessionsCompleteResult struct {
 // options.ItemsPerPage is the page size, client.DefaultPageSize when unset.
 func (c Client) UserGetListeningSessionsComplete(ctx context.Context, id UserID, options ...UserGetListeningSessionsOptions) (result UserGetListeningSessionsCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("UserGetListeningSessionsComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for UserGetListeningSessionsComplete, not %d", len(options))
 	}
 	var option UserGetListeningSessionsOptions
 	if len(options) == 1 {
@@ -174,7 +174,7 @@ func (c Client) UserGetListeningSessionsEach(ctx context.Context, id UserID, opt
 	return func(yield func(PlaybackSessionForClient, error) bool) {
 		var zero PlaybackSessionForClient
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("UserGetListeningSessionsEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for UserGetListeningSessionsEach, not %d", len(options)))
 			return
 		}
 		var option UserGetListeningSessionsOptions

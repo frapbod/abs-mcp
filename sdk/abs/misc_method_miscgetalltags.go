@@ -31,7 +31,7 @@ func (r MiscGetAllTagsResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MiscGetAllTagsResponse) Record() (MiscGetAllTagsAnswer, error) {
 	if r.Answer == nil {
-		return MiscGetAllTagsAnswer{}, errors.New("MiscGetAllTags answered no MiscGetAllTagsAnswer")
+		return MiscGetAllTagsAnswer{}, errors.New("no MiscGetAllTagsAnswer answered by MiscGetAllTags")
 	}
 
 	return *r.Answer, nil

@@ -32,7 +32,7 @@ func (r LibraryItemUpdateMediaResponse) Answered() bool { return r.Answer != nil
 // error when the server answered none.
 func (r LibraryItemUpdateMediaResponse) Record() (LibraryItemUpdateMediaAnswer, error) {
 	if r.Answer == nil {
-		return LibraryItemUpdateMediaAnswer{}, errors.New("LibraryItemUpdateMedia answered no LibraryItemUpdateMediaAnswer")
+		return LibraryItemUpdateMediaAnswer{}, errors.New("no LibraryItemUpdateMediaAnswer answered by LibraryItemUpdateMedia")
 	}
 
 	return *r.Answer, nil

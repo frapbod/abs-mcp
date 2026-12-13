@@ -33,7 +33,7 @@ func (r LibraryGetPodcastTitlesResponse) Answered() bool { return r.Answer != ni
 // error when the server answered none.
 func (r LibraryGetPodcastTitlesResponse) Record() (LibraryGetPodcastTitlesAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetPodcastTitlesAnswer{}, errors.New("LibraryGetPodcastTitles answered no LibraryGetPodcastTitlesAnswer")
+		return LibraryGetPodcastTitlesAnswer{}, errors.New("no LibraryGetPodcastTitlesAnswer answered by LibraryGetPodcastTitles")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o LibraryGetPodcastTitlesOptions) ToQuery() *client.QueryParams {
 // LibraryGetPodcastTitles calls GET /api/libraries/{id}/podcast-titles.
 func (c Client) LibraryGetPodcastTitles(ctx context.Context, id LibraryID, options ...LibraryGetPodcastTitlesOptions) (result LibraryGetPodcastTitlesResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetPodcastTitles takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetPodcastTitles, not %d", len(options))
 	}
 	var option LibraryGetPodcastTitlesOptions
 	if len(options) == 1 {

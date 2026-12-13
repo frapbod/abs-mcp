@@ -31,7 +31,7 @@ func (r CollectionFindAllResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r CollectionFindAllResponse) Record() (CollectionFindAllAnswer, error) {
 	if r.Answer == nil {
-		return CollectionFindAllAnswer{}, errors.New("CollectionFindAll answered no CollectionFindAllAnswer")
+		return CollectionFindAllAnswer{}, errors.New("no CollectionFindAllAnswer answered by CollectionFindAll")
 	}
 
 	return *r.Answer, nil

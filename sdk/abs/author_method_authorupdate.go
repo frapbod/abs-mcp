@@ -32,7 +32,7 @@ func (r AuthorUpdateResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r AuthorUpdateResponse) Record() (AuthorUpdateAnswer, error) {
 	if r.Answer == nil {
-		return AuthorUpdateAnswer{}, errors.New("AuthorUpdate answered no AuthorUpdateAnswer")
+		return AuthorUpdateAnswer{}, errors.New("no AuthorUpdateAnswer answered by AuthorUpdate")
 	}
 
 	return *r.Answer, nil

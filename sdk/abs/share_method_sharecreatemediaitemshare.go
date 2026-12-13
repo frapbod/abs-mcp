@@ -31,7 +31,7 @@ func (r ShareCreateMediaItemShareResponse) Answered() bool { return r.Answer != 
 // error when the server answered none.
 func (r ShareCreateMediaItemShareResponse) Record() (MediaItemShareForClient, error) {
 	if r.Answer == nil {
-		return MediaItemShareForClient{}, errors.New("ShareCreateMediaItemShare answered no MediaItemShareForClient")
+		return MediaItemShareForClient{}, errors.New("no MediaItemShareForClient answered by ShareCreateMediaItemShare")
 	}
 
 	return *r.Answer, nil

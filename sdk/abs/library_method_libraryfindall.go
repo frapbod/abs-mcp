@@ -32,7 +32,7 @@ func (r LibraryFindAllResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryFindAllResponse) Record() (LibraryFindAllAnswer, error) {
 	if r.Answer == nil {
-		return LibraryFindAllAnswer{}, errors.New("LibraryFindAll answered no LibraryFindAllAnswer")
+		return LibraryFindAllAnswer{}, errors.New("no LibraryFindAllAnswer answered by LibraryFindAll")
 	}
 
 	return *r.Answer, nil
@@ -64,7 +64,7 @@ func (o LibraryFindAllOptions) ToQuery() *client.QueryParams {
 // LibraryFindAll calls GET /api/libraries.
 func (c Client) LibraryFindAll(ctx context.Context, options ...LibraryFindAllOptions) (result LibraryFindAllResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryFindAll takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryFindAll, not %d", len(options))
 	}
 	var option LibraryFindAllOptions
 	if len(options) == 1 {

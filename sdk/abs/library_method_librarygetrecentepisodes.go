@@ -34,7 +34,7 @@ func (r LibraryGetRecentEpisodesResponse) Answered() bool { return r.Answer != n
 // error when the server answered none.
 func (r LibraryGetRecentEpisodesResponse) Record() (LibraryGetRecentEpisodesAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetRecentEpisodesAnswer{}, errors.New("LibraryGetRecentEpisodes answered no LibraryGetRecentEpisodesAnswer")
+		return LibraryGetRecentEpisodesAnswer{}, errors.New("no LibraryGetRecentEpisodesAnswer answered by LibraryGetRecentEpisodes")
 	}
 
 	return *r.Answer, nil
@@ -70,7 +70,7 @@ func (o LibraryGetRecentEpisodesOptions) ToQuery() *client.QueryParams {
 // LibraryGetRecentEpisodes calls GET /api/libraries/{id}/recent-episodes.
 func (c Client) LibraryGetRecentEpisodes(ctx context.Context, id LibraryID, options ...LibraryGetRecentEpisodesOptions) (result LibraryGetRecentEpisodesResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetRecentEpisodes takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetRecentEpisodes, not %d", len(options))
 	}
 	var option LibraryGetRecentEpisodesOptions
 	if len(options) == 1 {

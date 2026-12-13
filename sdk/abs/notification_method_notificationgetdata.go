@@ -31,7 +31,7 @@ func (r NotificationGetDataResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r NotificationGetDataResponse) Record() (NotificationGetDataAnswer, error) {
 	if r.Answer == nil {
-		return NotificationGetDataAnswer{}, errors.New("NotificationGetData answered no NotificationGetDataAnswer")
+		return NotificationGetDataAnswer{}, errors.New("no NotificationGetDataAnswer answered by NotificationGetData")
 	}
 
 	return *r.Answer, nil

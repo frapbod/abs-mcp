@@ -31,7 +31,7 @@ func (r CollectionCreateResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r CollectionCreateResponse) Record() (Collection, error) {
 	if r.Answer == nil {
-		return Collection{}, errors.New("CollectionCreate answered no Collection")
+		return Collection{}, errors.New("no Collection answered by CollectionCreate")
 	}
 
 	return *r.Answer, nil

@@ -100,7 +100,7 @@ func (o LibraryItemGetLibraryFileOptions) ToQuery() *client.QueryParams {
 // LibraryItemGetLibraryFile calls GET /api/items/{id}/file/{fileid}.
 func (c Client) LibraryItemGetLibraryFile(ctx context.Context, id LibraryItemID, fileid string, options ...LibraryItemGetLibraryFileOptions) (result LibraryItemGetLibraryFileResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryItemGetLibraryFile takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryItemGetLibraryFile, not %d", len(options))
 	}
 	var option LibraryItemGetLibraryFileOptions
 	if len(options) == 1 {

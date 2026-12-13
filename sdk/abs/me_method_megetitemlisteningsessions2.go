@@ -35,7 +35,7 @@ func (r MeGetItemListeningSessions2Response) Answered() bool { return r.Answer !
 // error when the server answered none.
 func (r MeGetItemListeningSessions2Response) Record() (MeGetItemListeningSessions2Answer, error) {
 	if r.Answer == nil {
-		return MeGetItemListeningSessions2Answer{}, errors.New("MeGetItemListeningSessions2 answered no MeGetItemListeningSessions2Answer")
+		return MeGetItemListeningSessions2Answer{}, errors.New("no MeGetItemListeningSessions2Answer answered by MeGetItemListeningSessions2")
 	}
 
 	return *r.Answer, nil
@@ -67,7 +67,7 @@ func (o MeGetItemListeningSessions2Options) ToQuery() *client.QueryParams {
 // MeGetItemListeningSessions2 calls GET /api/me/item/listening-sessions/{libraryItemId}.
 func (c Client) MeGetItemListeningSessions2(ctx context.Context, libraryItemId LibraryItemID, options ...MeGetItemListeningSessions2Options) (result MeGetItemListeningSessions2Response, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MeGetItemListeningSessions2 takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MeGetItemListeningSessions2, not %d", len(options))
 	}
 	var option MeGetItemListeningSessions2Options
 	if len(options) == 1 {
@@ -120,7 +120,7 @@ type MeGetItemListeningSessions2CompleteResult struct {
 // options.ItemsPerPage is the page size, client.DefaultPageSize when unset.
 func (c Client) MeGetItemListeningSessions2Complete(ctx context.Context, libraryItemId LibraryItemID, options ...MeGetItemListeningSessions2Options) (result MeGetItemListeningSessions2CompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("MeGetItemListeningSessions2Complete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for MeGetItemListeningSessions2Complete, not %d", len(options))
 	}
 	var option MeGetItemListeningSessions2Options
 	if len(options) == 1 {
@@ -174,7 +174,7 @@ func (c Client) MeGetItemListeningSessions2Each(ctx context.Context, libraryItem
 	return func(yield func(PlaybackSession, error) bool) {
 		var zero PlaybackSession
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("MeGetItemListeningSessions2Each takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for MeGetItemListeningSessions2Each, not %d", len(options)))
 			return
 		}
 		var option MeGetItemListeningSessions2Options

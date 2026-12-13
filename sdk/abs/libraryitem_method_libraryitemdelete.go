@@ -45,7 +45,7 @@ func (o LibraryItemDeleteOptions) ToQuery() *client.QueryParams {
 // LibraryItemDelete calls DELETE /api/items/{id}.
 func (c Client) LibraryItemDelete(ctx context.Context, id LibraryItemID, options ...LibraryItemDeleteOptions) (result LibraryItemDeleteResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryItemDelete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryItemDelete, not %d", len(options))
 	}
 	var option LibraryItemDeleteOptions
 	if len(options) == 1 {

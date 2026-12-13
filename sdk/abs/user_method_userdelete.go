@@ -32,7 +32,7 @@ func (r UserDeleteResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r UserDeleteResponse) Record() (UserDeleteAnswer, error) {
 	if r.Answer == nil {
-		return UserDeleteAnswer{}, errors.New("UserDelete answered no UserDeleteAnswer")
+		return UserDeleteAnswer{}, errors.New("no UserDeleteAnswer answered by UserDelete")
 	}
 
 	return *r.Answer, nil

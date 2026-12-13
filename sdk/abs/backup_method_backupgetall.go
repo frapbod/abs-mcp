@@ -31,7 +31,7 @@ func (r BackupGetAllResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r BackupGetAllResponse) Record() (BackupGetAllAnswer, error) {
 	if r.Answer == nil {
-		return BackupGetAllAnswer{}, errors.New("BackupGetAll answered no BackupGetAllAnswer")
+		return BackupGetAllAnswer{}, errors.New("no BackupGetAllAnswer answered by BackupGetAll")
 	}
 
 	return *r.Answer, nil

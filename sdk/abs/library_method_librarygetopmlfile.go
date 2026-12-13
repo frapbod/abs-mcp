@@ -45,7 +45,7 @@ func (o LibraryGetOPMLFileOptions) ToQuery() *client.QueryParams {
 // LibraryGetOPMLFile calls GET /api/libraries/{id}/opml.
 func (c Client) LibraryGetOPMLFile(ctx context.Context, id LibraryID, options ...LibraryGetOPMLFileOptions) (result LibraryGetOPMLFileResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetOPMLFile takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetOPMLFile, not %d", len(options))
 	}
 	var option LibraryGetOPMLFileOptions
 	if len(options) == 1 {

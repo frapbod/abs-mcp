@@ -33,7 +33,7 @@ func (r CollectionFindOneResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r CollectionFindOneResponse) Record() (Collection, error) {
 	if r.Answer == nil {
-		return Collection{}, errors.New("CollectionFindOne answered no Collection")
+		return Collection{}, errors.New("no Collection answered by CollectionFindOne")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o CollectionFindOneOptions) ToQuery() *client.QueryParams {
 // CollectionFindOne calls GET /api/collections/{id}.
 func (c Client) CollectionFindOne(ctx context.Context, id CollectionID, options ...CollectionFindOneOptions) (result CollectionFindOneResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("CollectionFindOne takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for CollectionFindOne, not %d", len(options))
 	}
 	var option CollectionFindOneOptions
 	if len(options) == 1 {

@@ -32,7 +32,7 @@ func (r AuthorDeleteImageResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r AuthorDeleteImageResponse) Record() (AuthorDeleteImageAnswer, error) {
 	if r.Answer == nil {
-		return AuthorDeleteImageAnswer{}, errors.New("AuthorDeleteImage answered no AuthorDeleteImageAnswer")
+		return AuthorDeleteImageAnswer{}, errors.New("no AuthorDeleteImageAnswer answered by AuthorDeleteImage")
 	}
 
 	return *r.Answer, nil

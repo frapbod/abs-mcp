@@ -31,7 +31,7 @@ func (r MiscAuthorizeResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MiscAuthorizeResponse) Record() (MiscAuthorizeAnswer, error) {
 	if r.Answer == nil {
-		return MiscAuthorizeAnswer{}, errors.New("MiscAuthorize answered no MiscAuthorizeAnswer")
+		return MiscAuthorizeAnswer{}, errors.New("no MiscAuthorizeAnswer answered by MiscAuthorize")
 	}
 
 	return *r.Answer, nil

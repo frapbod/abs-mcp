@@ -78,7 +78,7 @@ func (r ShareGetMediaItemShareAudioTrackResponse) Bytes(limit int64) ([]byte, er
 }
 
 // ShareGetMediaItemShareAudioTrack calls GET /public/share/{slug}/track/{index}.
-func (c Client) ShareGetMediaItemShareAudioTrack(ctx context.Context, slug string, index string) (result ShareGetMediaItemShareAudioTrackResponse, err error) {
+func (c Client) ShareGetMediaItemShareAudioTrack(ctx context.Context, slug, index string) (result ShareGetMediaItemShareAudioTrackResponse, err error) {
 	opts := client.RequestOptions{
 		Accept: "application/octet-stream",
 		ExpectedStatusCodes: []int{

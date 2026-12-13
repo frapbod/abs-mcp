@@ -31,7 +31,7 @@ func (r PodcastGetFeedsFromOPMLTextResponse) Answered() bool { return r.Answer !
 // error when the server answered none.
 func (r PodcastGetFeedsFromOPMLTextResponse) Record() (PodcastGetFeedsFromOPMLTextAnswer, error) {
 	if r.Answer == nil {
-		return PodcastGetFeedsFromOPMLTextAnswer{}, errors.New("PodcastGetFeedsFromOPMLText answered no PodcastGetFeedsFromOPMLTextAnswer")
+		return PodcastGetFeedsFromOPMLTextAnswer{}, errors.New("no PodcastGetFeedsFromOPMLTextAnswer answered by PodcastGetFeedsFromOPMLText")
 	}
 
 	return *r.Answer, nil

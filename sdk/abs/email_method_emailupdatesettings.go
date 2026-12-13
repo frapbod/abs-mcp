@@ -31,7 +31,7 @@ func (r EmailUpdateSettingsResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r EmailUpdateSettingsResponse) Record() (EmailUpdateSettingsAnswer, error) {
 	if r.Answer == nil {
-		return EmailUpdateSettingsAnswer{}, errors.New("EmailUpdateSettings answered no EmailUpdateSettingsAnswer")
+		return EmailUpdateSettingsAnswer{}, errors.New("no EmailUpdateSettingsAnswer answered by EmailUpdateSettings")
 	}
 
 	return *r.Answer, nil

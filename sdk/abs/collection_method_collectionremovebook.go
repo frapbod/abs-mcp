@@ -32,7 +32,7 @@ func (r CollectionRemoveBookResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r CollectionRemoveBookResponse) Record() (Collection, error) {
 	if r.Answer == nil {
-		return Collection{}, errors.New("CollectionRemoveBook answered no Collection")
+		return Collection{}, errors.New("no Collection answered by CollectionRemoveBook")
 	}
 
 	return *r.Answer, nil

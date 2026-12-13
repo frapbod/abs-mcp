@@ -31,7 +31,7 @@ func (r MiscUpdateServerSettingsResponse) Answered() bool { return r.Answer != n
 // error when the server answered none.
 func (r MiscUpdateServerSettingsResponse) Record() (MiscUpdateServerSettingsAnswer, error) {
 	if r.Answer == nil {
-		return MiscUpdateServerSettingsAnswer{}, errors.New("MiscUpdateServerSettings answered no MiscUpdateServerSettingsAnswer")
+		return MiscUpdateServerSettingsAnswer{}, errors.New("no MiscUpdateServerSettingsAnswer answered by MiscUpdateServerSettings")
 	}
 
 	return *r.Answer, nil

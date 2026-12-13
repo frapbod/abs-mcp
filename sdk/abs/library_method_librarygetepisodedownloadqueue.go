@@ -33,7 +33,7 @@ func (r LibraryGetEpisodeDownloadQueueResponse) Answered() bool { return r.Answe
 // error when the server answered none.
 func (r LibraryGetEpisodeDownloadQueueResponse) Record() (LibraryGetEpisodeDownloadQueueAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetEpisodeDownloadQueueAnswer{}, errors.New("LibraryGetEpisodeDownloadQueue answered no LibraryGetEpisodeDownloadQueueAnswer")
+		return LibraryGetEpisodeDownloadQueueAnswer{}, errors.New("no LibraryGetEpisodeDownloadQueueAnswer answered by LibraryGetEpisodeDownloadQueue")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o LibraryGetEpisodeDownloadQueueOptions) ToQuery() *client.QueryParams {
 // LibraryGetEpisodeDownloadQueue calls GET /api/libraries/{id}/episode-downloads.
 func (c Client) LibraryGetEpisodeDownloadQueue(ctx context.Context, id LibraryID, options ...LibraryGetEpisodeDownloadQueueOptions) (result LibraryGetEpisodeDownloadQueueResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetEpisodeDownloadQueue takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetEpisodeDownloadQueue, not %d", len(options))
 	}
 	var option LibraryGetEpisodeDownloadQueueOptions
 	if len(options) == 1 {

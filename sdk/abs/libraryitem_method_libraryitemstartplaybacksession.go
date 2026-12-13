@@ -32,7 +32,7 @@ func (r LibraryItemStartPlaybackSessionResponse) Answered() bool { return r.Answ
 // error when the server answered none.
 func (r LibraryItemStartPlaybackSessionResponse) Record() (PlaybackSessionForClient, error) {
 	if r.Answer == nil {
-		return PlaybackSessionForClient{}, errors.New("LibraryItemStartPlaybackSession answered no PlaybackSessionForClient")
+		return PlaybackSessionForClient{}, errors.New("no PlaybackSessionForClient answered by LibraryItemStartPlaybackSession")
 	}
 
 	return *r.Answer, nil

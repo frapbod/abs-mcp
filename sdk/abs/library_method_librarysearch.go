@@ -34,7 +34,7 @@ func (r LibrarySearchResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibrarySearchResponse) Record() (LibrarySearchAnswer, error) {
 	if r.Answer == nil {
-		return LibrarySearchAnswer{}, errors.New("LibrarySearch answered no LibrarySearchAnswer")
+		return LibrarySearchAnswer{}, errors.New("no LibrarySearchAnswer answered by LibrarySearch")
 	}
 
 	return *r.Answer, nil
@@ -70,7 +70,7 @@ func (o LibrarySearchOptions) ToQuery() *client.QueryParams {
 // LibrarySearch calls GET /api/libraries/{id}/search.
 func (c Client) LibrarySearch(ctx context.Context, id LibraryID, options ...LibrarySearchOptions) (result LibrarySearchResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibrarySearch takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibrarySearch, not %d", len(options))
 	}
 	var option LibrarySearchOptions
 	if len(options) == 1 {

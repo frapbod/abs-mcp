@@ -33,7 +33,7 @@ func (r SeriesFindOneResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r SeriesFindOneResponse) Record() (Series, error) {
 	if r.Answer == nil {
-		return Series{}, errors.New("SeriesFindOne answered no Series")
+		return Series{}, errors.New("no Series answered by SeriesFindOne")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o SeriesFindOneOptions) ToQuery() *client.QueryParams {
 // SeriesFindOne calls GET /api/series/{id}.
 func (c Client) SeriesFindOne(ctx context.Context, id SeriesID, options ...SeriesFindOneOptions) (result SeriesFindOneResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("SeriesFindOne takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for SeriesFindOne, not %d", len(options))
 	}
 	var option SeriesFindOneOptions
 	if len(options) == 1 {

@@ -491,9 +491,7 @@ func waitForItems(library string, want int) error {
 // value a test goes on to compare, where one of the wrong kind fails the
 // comparison. go-kt's acctest.Object is the strict one, which fails the test.
 func object(v any) map[string]any {
-	if m, ok := v.(map[string]any); ok {
-		return m
-	}
+	m, _ := acctest.Answer(v)
 
-	return nil
+	return m
 }

@@ -45,7 +45,7 @@ func (o LibraryScanOptions) ToQuery() *client.QueryParams {
 // LibraryScan calls POST /api/libraries/{id}/scan.
 func (c Client) LibraryScan(ctx context.Context, id LibraryID, options ...LibraryScanOptions) (result LibraryScanResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryScan takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryScan, not %d", len(options))
 	}
 	var option LibraryScanOptions
 	if len(options) == 1 {

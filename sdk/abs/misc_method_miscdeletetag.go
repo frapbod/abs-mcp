@@ -32,7 +32,7 @@ func (r MiscDeleteTagResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MiscDeleteTagResponse) Record() (MiscDeleteTagAnswer, error) {
 	if r.Answer == nil {
-		return MiscDeleteTagAnswer{}, errors.New("MiscDeleteTag answered no MiscDeleteTagAnswer")
+		return MiscDeleteTagAnswer{}, errors.New("no MiscDeleteTagAnswer answered by MiscDeleteTag")
 	}
 
 	return *r.Answer, nil

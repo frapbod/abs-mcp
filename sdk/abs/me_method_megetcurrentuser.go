@@ -31,7 +31,7 @@ func (r MeGetCurrentUserResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r MeGetCurrentUserResponse) Record() (UserForBrowser, error) {
 	if r.Answer == nil {
-		return UserForBrowser{}, errors.New("MeGetCurrentUser answered no UserForBrowser")
+		return UserForBrowser{}, errors.New("no UserForBrowser answered by MeGetCurrentUser")
 	}
 
 	return *r.Answer, nil

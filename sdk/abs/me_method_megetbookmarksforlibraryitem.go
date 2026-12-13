@@ -32,7 +32,7 @@ func (r MeGetBookmarksForLibraryItemResponse) Answered() bool { return r.Answer 
 // error when the server answered none.
 func (r MeGetBookmarksForLibraryItemResponse) Record() (MeGetBookmarksForLibraryItemAnswer, error) {
 	if r.Answer == nil {
-		return MeGetBookmarksForLibraryItemAnswer{}, errors.New("MeGetBookmarksForLibraryItem answered no MeGetBookmarksForLibraryItemAnswer")
+		return MeGetBookmarksForLibraryItemAnswer{}, errors.New("no MeGetBookmarksForLibraryItemAnswer answered by MeGetBookmarksForLibraryItem")
 	}
 
 	return *r.Answer, nil

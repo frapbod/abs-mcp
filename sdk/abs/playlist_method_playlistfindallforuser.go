@@ -31,7 +31,7 @@ func (r PlaylistFindAllForUserResponse) Answered() bool { return r.Answer != nil
 // error when the server answered none.
 func (r PlaylistFindAllForUserResponse) Record() (PlaylistFindAllForUserAnswer, error) {
 	if r.Answer == nil {
-		return PlaylistFindAllForUserAnswer{}, errors.New("PlaylistFindAllForUser answered no PlaylistFindAllForUserAnswer")
+		return PlaylistFindAllForUserAnswer{}, errors.New("no PlaylistFindAllForUserAnswer answered by PlaylistFindAllForUser")
 	}
 
 	return *r.Answer, nil

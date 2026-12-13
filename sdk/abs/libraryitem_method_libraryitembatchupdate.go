@@ -31,7 +31,7 @@ func (r LibraryItemBatchUpdateResponse) Answered() bool { return r.Answer != nil
 // error when the server answered none.
 func (r LibraryItemBatchUpdateResponse) Record() (LibraryItemBatchUpdateAnswer, error) {
 	if r.Answer == nil {
-		return LibraryItemBatchUpdateAnswer{}, errors.New("LibraryItemBatchUpdate answered no LibraryItemBatchUpdateAnswer")
+		return LibraryItemBatchUpdateAnswer{}, errors.New("no LibraryItemBatchUpdateAnswer answered by LibraryItemBatchUpdate")
 	}
 
 	return *r.Answer, nil

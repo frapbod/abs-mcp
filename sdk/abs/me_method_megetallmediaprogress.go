@@ -31,7 +31,7 @@ func (r MeGetAllMediaProgressResponse) Answered() bool { return r.Answer != nil 
 // error when the server answered none.
 func (r MeGetAllMediaProgressResponse) Record() (MeGetAllMediaProgressAnswer, error) {
 	if r.Answer == nil {
-		return MeGetAllMediaProgressAnswer{}, errors.New("MeGetAllMediaProgress answered no MeGetAllMediaProgressAnswer")
+		return MeGetAllMediaProgressAnswer{}, errors.New("no MeGetAllMediaProgressAnswer answered by MeGetAllMediaProgress")
 	}
 
 	return *r.Answer, nil

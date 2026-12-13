@@ -31,7 +31,7 @@ func (r SessionGetOpenSessionsResponse) Answered() bool { return r.Answer != nil
 // error when the server answered none.
 func (r SessionGetOpenSessionsResponse) Record() (SessionGetOpenSessionsAnswer, error) {
 	if r.Answer == nil {
-		return SessionGetOpenSessionsAnswer{}, errors.New("SessionGetOpenSessions answered no SessionGetOpenSessionsAnswer")
+		return SessionGetOpenSessionsAnswer{}, errors.New("no SessionGetOpenSessionsAnswer answered by SessionGetOpenSessions")
 	}
 
 	return *r.Answer, nil

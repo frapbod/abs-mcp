@@ -31,7 +31,7 @@ func (r UserGetOnlineUsersResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r UserGetOnlineUsersResponse) Record() (UserGetOnlineUsersAnswer, error) {
 	if r.Answer == nil {
-		return UserGetOnlineUsersAnswer{}, errors.New("UserGetOnlineUsers answered no UserGetOnlineUsersAnswer")
+		return UserGetOnlineUsersAnswer{}, errors.New("no UserGetOnlineUsersAnswer answered by UserGetOnlineUsers")
 	}
 
 	return *r.Answer, nil

@@ -32,7 +32,7 @@ func (r LibraryItemGetMetadataObjectResponse) Answered() bool { return r.Answer 
 // error when the server answered none.
 func (r LibraryItemGetMetadataObjectResponse) Record() (LibraryItemGetMetadataObjectAnswer, error) {
 	if r.Answer == nil {
-		return LibraryItemGetMetadataObjectAnswer{}, errors.New("LibraryItemGetMetadataObject answered no LibraryItemGetMetadataObjectAnswer")
+		return LibraryItemGetMetadataObjectAnswer{}, errors.New("no LibraryItemGetMetadataObjectAnswer answered by LibraryItemGetMetadataObject")
 	}
 
 	return *r.Answer, nil

@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/katbyte/go-kt/httpc"
+	"github.com/katbyte/go-kt/mcp/acctest"
 
 	mcpregistry "github.com/katbyte/go-kt/mcp/registry"
 
@@ -263,7 +264,7 @@ func connected(t *testing.T, srv *mcp.Server) func(name string, args map[string]
 			}
 			return nil, fmt.Errorf("%s: %s", name, strings.Join(msgs, "; "))
 		}
-		out, ok := res.StructuredContent.(map[string]any)
+		out, ok := acctest.Answer(res.StructuredContent)
 		if !ok {
 			return nil, fmt.Errorf("%s: structured content is %T", name, res.StructuredContent)
 		}

@@ -32,7 +32,7 @@ func (r CollectionRemoveBatchResponse) Answered() bool { return r.Answer != nil 
 // error when the server answered none.
 func (r CollectionRemoveBatchResponse) Record() (Collection, error) {
 	if r.Answer == nil {
-		return Collection{}, errors.New("CollectionRemoveBatch answered no Collection")
+		return Collection{}, errors.New("no Collection answered by CollectionRemoveBatch")
 	}
 
 	return *r.Answer, nil

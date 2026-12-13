@@ -35,7 +35,7 @@ func (r LibraryGetUserPlaylistsForLibraryResponse) Answered() bool { return r.An
 // error when the server answered none.
 func (r LibraryGetUserPlaylistsForLibraryResponse) Record() (LibraryGetUserPlaylistsForLibraryAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetUserPlaylistsForLibraryAnswer{}, errors.New("LibraryGetUserPlaylistsForLibrary answered no LibraryGetUserPlaylistsForLibraryAnswer")
+		return LibraryGetUserPlaylistsForLibraryAnswer{}, errors.New("no LibraryGetUserPlaylistsForLibraryAnswer answered by LibraryGetUserPlaylistsForLibrary")
 	}
 
 	return *r.Answer, nil
@@ -71,7 +71,7 @@ func (o LibraryGetUserPlaylistsForLibraryOptions) ToQuery() *client.QueryParams 
 // LibraryGetUserPlaylistsForLibrary calls GET /api/libraries/{id}/playlists.
 func (c Client) LibraryGetUserPlaylistsForLibrary(ctx context.Context, id LibraryID, options ...LibraryGetUserPlaylistsForLibraryOptions) (result LibraryGetUserPlaylistsForLibraryResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetUserPlaylistsForLibrary takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetUserPlaylistsForLibrary, not %d", len(options))
 	}
 	var option LibraryGetUserPlaylistsForLibraryOptions
 	if len(options) == 1 {
@@ -124,7 +124,7 @@ type LibraryGetUserPlaylistsForLibraryCompleteResult struct {
 // options.Limit is the page size, client.DefaultPageSize when unset.
 func (c Client) LibraryGetUserPlaylistsForLibraryComplete(ctx context.Context, id LibraryID, options ...LibraryGetUserPlaylistsForLibraryOptions) (result LibraryGetUserPlaylistsForLibraryCompleteResult, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetUserPlaylistsForLibraryComplete takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetUserPlaylistsForLibraryComplete, not %d", len(options))
 	}
 	var option LibraryGetUserPlaylistsForLibraryOptions
 	if len(options) == 1 {
@@ -178,7 +178,7 @@ func (c Client) LibraryGetUserPlaylistsForLibraryEach(ctx context.Context, id Li
 	return func(yield func(Playlist, error) bool) {
 		var zero Playlist
 		if len(options) > 1 {
-			yield(zero, fmt.Errorf("LibraryGetUserPlaylistsForLibraryEach takes one options struct at most, not %d", len(options)))
+			yield(zero, fmt.Errorf("at most one options struct for LibraryGetUserPlaylistsForLibraryEach, not %d", len(options)))
 			return
 		}
 		var option LibraryGetUserPlaylistsForLibraryOptions

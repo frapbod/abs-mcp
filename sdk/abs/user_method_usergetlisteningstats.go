@@ -32,7 +32,7 @@ func (r UserGetListeningStatsResponse) Answered() bool { return r.Answer != nil 
 // error when the server answered none.
 func (r UserGetListeningStatsResponse) Record() (ListeningStats, error) {
 	if r.Answer == nil {
-		return ListeningStats{}, errors.New("UserGetListeningStats answered no ListeningStats")
+		return ListeningStats{}, errors.New("no ListeningStats answered by UserGetListeningStats")
 	}
 
 	return *r.Answer, nil

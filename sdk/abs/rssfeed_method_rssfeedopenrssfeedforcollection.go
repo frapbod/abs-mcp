@@ -32,7 +32,7 @@ func (r RSSFeedOpenRSSFeedForCollectionResponse) Answered() bool { return r.Answ
 // error when the server answered none.
 func (r RSSFeedOpenRSSFeedForCollectionResponse) Record() (RSSFeedOpenRSSFeedForCollectionAnswer, error) {
 	if r.Answer == nil {
-		return RSSFeedOpenRSSFeedForCollectionAnswer{}, errors.New("RSSFeedOpenRSSFeedForCollection answered no RSSFeedOpenRSSFeedForCollectionAnswer")
+		return RSSFeedOpenRSSFeedForCollectionAnswer{}, errors.New("no RSSFeedOpenRSSFeedForCollectionAnswer answered by RSSFeedOpenRSSFeedForCollection")
 	}
 
 	return *r.Answer, nil

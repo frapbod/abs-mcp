@@ -32,7 +32,7 @@ func (r LibraryUpdateResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryUpdateResponse) Record() (Library, error) {
 	if r.Answer == nil {
-		return Library{}, errors.New("LibraryUpdate answered no Library")
+		return Library{}, errors.New("no Library answered by LibraryUpdate")
 	}
 
 	return *r.Answer, nil

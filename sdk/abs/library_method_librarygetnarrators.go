@@ -33,7 +33,7 @@ func (r LibraryGetNarratorsResponse) Answered() bool { return r.Answer != nil }
 // error when the server answered none.
 func (r LibraryGetNarratorsResponse) Record() (LibraryGetNarratorsAnswer, error) {
 	if r.Answer == nil {
-		return LibraryGetNarratorsAnswer{}, errors.New("LibraryGetNarrators answered no LibraryGetNarratorsAnswer")
+		return LibraryGetNarratorsAnswer{}, errors.New("no LibraryGetNarratorsAnswer answered by LibraryGetNarrators")
 	}
 
 	return *r.Answer, nil
@@ -61,7 +61,7 @@ func (o LibraryGetNarratorsOptions) ToQuery() *client.QueryParams {
 // LibraryGetNarrators calls GET /api/libraries/{id}/narrators.
 func (c Client) LibraryGetNarrators(ctx context.Context, id LibraryID, options ...LibraryGetNarratorsOptions) (result LibraryGetNarratorsResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryGetNarrators takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryGetNarrators, not %d", len(options))
 	}
 	var option LibraryGetNarratorsOptions
 	if len(options) == 1 {

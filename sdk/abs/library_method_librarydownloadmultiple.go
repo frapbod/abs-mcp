@@ -104,7 +104,7 @@ func (o LibraryDownloadMultipleOptions) ToQuery() *client.QueryParams {
 // LibraryDownloadMultiple calls GET /api/libraries/{id}/download.
 func (c Client) LibraryDownloadMultiple(ctx context.Context, id LibraryID, options ...LibraryDownloadMultipleOptions) (result LibraryDownloadMultipleResponse, err error) {
 	if len(options) > 1 {
-		return result, fmt.Errorf("LibraryDownloadMultiple takes one options struct at most, not %d", len(options))
+		return result, fmt.Errorf("at most one options struct for LibraryDownloadMultiple, not %d", len(options))
 	}
 	var option LibraryDownloadMultipleOptions
 	if len(options) == 1 {

@@ -32,7 +32,7 @@ func (r LibraryUpdateNarratorResponse) Answered() bool { return r.Answer != nil 
 // error when the server answered none.
 func (r LibraryUpdateNarratorResponse) Record() (LibraryUpdateNarratorAnswer, error) {
 	if r.Answer == nil {
-		return LibraryUpdateNarratorAnswer{}, errors.New("LibraryUpdateNarrator answered no LibraryUpdateNarratorAnswer")
+		return LibraryUpdateNarratorAnswer{}, errors.New("no LibraryUpdateNarratorAnswer answered by LibraryUpdateNarrator")
 	}
 
 	return *r.Answer, nil
