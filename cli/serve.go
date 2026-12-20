@@ -1,6 +1,9 @@
 package cli
 
 import (
+	"context"
+	"time"
+
 	"github.com/katbyte/abs-mcp/tools"
 	"github.com/katbyte/go-kt/clog"
 	"github.com/katbyte/go-kt/mcp/server"
@@ -38,7 +41,14 @@ lets anyone who can reach the port use every tool, say so with --allow-no-auth
 				Name:    "audiobookshelf",
 				Title:   "Audiobookshelf Library Curator",
 				Version: version.Version,
-			}, nil)
+			}, &mcp.ServerOptions{
+				SetCacheable: func(_ context.Context, req mcp.Request, c *mcp.Cacheable) {
+					if _, ok := req.(*mcp.ListToolsRequest); ok {
+						c.TTLMs = int(time.Hour.Milliseconds())
+						c.CacheScope = "public"
+					}
+				},
+			})
 
 			registered, err := tools.RegisterAll(srv, gen, f.ToolOptions())
 			if err != nil {
