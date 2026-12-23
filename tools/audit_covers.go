@@ -6,6 +6,9 @@ import (
 	"errors"
 	"fmt"
 	"image"
+	_ "image/gif"  // image.Decode reads only the formats the binary links in
+	_ "image/jpeg" // likewise
+	_ "image/png"  // likewise
 	"io"
 	"math"
 	"net/http"

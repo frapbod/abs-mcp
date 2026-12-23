@@ -5,6 +5,10 @@
 - **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
 - **Built with Go 1.27.5, which closes a hole that let a forged certificate pass as real.**
 
+### Fixed
+
+- `audit_covers` and `item_cover_upgrade` read JPEG, PNG and GIF covers again: since 0.7.1 the binary had no decoder for any of them, so covers were skipped as `image: unknown format`
+
 ## 0.7.2 (2026-10-20)
 
 ### Fixed
